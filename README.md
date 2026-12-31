@@ -27,6 +27,14 @@ A modern Android app built with **Kotlin**, **Jetpack Compose**, and **Material 
 4. Enable **Email/Password** in Firebase Authentication and create a **Cloud Firestore** database.
 5. `FirebaseRepository.kt` connects Auth, Profiles, Drops, Relief Requests, Resources, Volunteers, Material Allocations, and Delivery History to Firebase.
 
+## Documentation
+- [Architecture Overview](ARCHITECTURE.md)
+- [Screens List](docs/SCREENS.md)
+- [Firebase Firestore Schema](docs/FIREBASE_SCHEMA.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+
 ## Push to GitHub
 ```bash
 git remote add origin https://github.com/<your-username>/<your-repo>.git
