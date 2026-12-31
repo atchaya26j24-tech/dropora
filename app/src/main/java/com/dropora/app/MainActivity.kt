@@ -50,12 +50,18 @@ class MainActivity : ComponentActivity() {
                             onGetStarted = { currentScreen = AppScreen.LOGIN }
                         )
                         AppScreen.LOGIN -> LoginScreen(
-                            onLoginSuccess = { currentScreen = AppScreen.HOME },
+                            onLoginSuccess = { role ->
+                                userProfile = userProfile.copy(role = role)
+                                currentScreen = AppScreen.HOME
+                            },
                             onGoToSignIn = { currentScreen = AppScreen.SIGN_IN },
                             onBack = { currentScreen = AppScreen.WELCOME }
                         )
                         AppScreen.SIGN_IN -> SignInScreen(
-                            onSignInSuccess = { currentScreen = AppScreen.HOME },
+                            onSignInSuccess = { role ->
+                                userProfile = userProfile.copy(role = role)
+                                currentScreen = AppScreen.HOME
+                            },
                             onGoToLogin = { currentScreen = AppScreen.LOGIN }
                         )
                         AppScreen.HOME -> DroporaApp(

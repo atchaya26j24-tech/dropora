@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +28,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +52,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dropora.app.model.UserRole
 import com.dropora.app.ui.theme.DroporaBackground
 import com.dropora.app.ui.theme.DroporaBlue
 import com.dropora.app.ui.theme.DroporaBlueDark
@@ -58,12 +62,13 @@ import com.dropora.app.ui.theme.DroporaWhite
 
 @Composable
 fun LoginScreen(
-    onLoginSuccess: () -> Unit,
+    onLoginSuccess: (UserRole) -> Unit,
     onGoToSignIn: () -> Unit,
     onBack: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var selectedRole by remember { mutableStateOf(UserRole.VOLUNTEER) }
     var passwordVisible by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var showForgotPasswordDialog by remember { mutableStateOf(false) }
@@ -143,6 +148,27 @@ fun LoginScreen(
                     fontWeight = FontWeight.Bold,
                     color = DroporaBlueDark
                 )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    UserRole.entries.forEach { role ->
+                        FilterChip(
+                            selected = selectedRole == role,
+                            onClick = { selectedRole = role },
+                            label = { Text(role.label) },
+                            shape = RoundedCornerShape(50),
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = DroporaWhite,
+                                labelColor = DroporaBlueDark,
+                                selectedContainerColor = DroporaBlue,
+                                selectedLabelColor = DroporaWhite
+                            ),
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
 
                 OutlinedTextField(
                     value = email,
@@ -227,7 +253,7 @@ fun LoginScreen(
                         if (email.isBlank() || password.isBlank()) {
                             errorMessage = "Please enter both email and password."
                         } else {
-                            onLoginSuccess()
+                            onLoginSuccess(selectedRole)
                         }
                     },
                     modifier = Modifier
