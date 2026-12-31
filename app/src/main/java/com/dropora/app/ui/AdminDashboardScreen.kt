@@ -31,6 +31,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +55,7 @@ import com.dropora.app.ui.theme.DroporaWhite
 @Composable
 fun AdminDashboardScreen(
     onOpenDrops: () -> Unit,
+    onOpenReliefRequest: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -188,6 +190,20 @@ fun AdminDashboardScreen(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp)
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenReliefRequest,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Submit Relief Request",
+                    color = DroporaBlue,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }

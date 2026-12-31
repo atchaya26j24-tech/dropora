@@ -15,6 +15,7 @@ import com.dropora.app.ui.AdminDashboardScreen
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.LoginScreen
 import com.dropora.app.ui.ProfileScreen
+import com.dropora.app.ui.ReliefRequestScreen
 import com.dropora.app.ui.SignInScreen
 import com.dropora.app.ui.SplashScreen
 import com.dropora.app.ui.UserProfile
@@ -29,6 +30,7 @@ private enum class AppScreen {
     SIGN_IN,
     ADMIN_DASHBOARD,
     VOLUNTEER_DASHBOARD,
+    RELIEF_REQUEST,
     HOME,
     PROFILE
 }
@@ -79,11 +81,22 @@ class MainActivity : ComponentActivity() {
                         )
                         AppScreen.ADMIN_DASHBOARD -> AdminDashboardScreen(
                             onOpenDrops = { currentScreen = AppScreen.HOME },
+                            onOpenReliefRequest = { currentScreen = AppScreen.RELIEF_REQUEST },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
                         )
                         AppScreen.VOLUNTEER_DASHBOARD -> VolunteerDashboardScreen(
                             onOpenDrops = { currentScreen = AppScreen.HOME },
+                            onOpenReliefRequest = { currentScreen = AppScreen.RELIEF_REQUEST },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.RELIEF_REQUEST -> ReliefRequestScreen(
+                            onBack = {
+                                currentScreen = if (userProfile.role == UserRole.ADMIN) {
+                                    AppScreen.ADMIN_DASHBOARD
+                                } else {
+                                    AppScreen.VOLUNTEER_DASHBOARD
+                                }
+                            }
                         )
                         AppScreen.HOME -> DroporaApp(
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
