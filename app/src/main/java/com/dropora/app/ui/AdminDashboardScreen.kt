@@ -56,6 +56,7 @@ import com.dropora.app.ui.theme.DroporaWhite
 fun AdminDashboardScreen(
     onOpenDrops: () -> Unit,
     onOpenReliefRequest: () -> Unit = {},
+    onOpenReliefManagement: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -203,6 +204,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Submit Relief Request",
                     color = DroporaBlue,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenReliefManagement,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Manage Relief Requests",
+                    color = DroporaBlueDark,
                     fontWeight = FontWeight.SemiBold
                 )
             }
