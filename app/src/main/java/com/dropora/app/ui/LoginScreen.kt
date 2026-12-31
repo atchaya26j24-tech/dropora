@@ -57,6 +57,7 @@ import com.dropora.app.ui.theme.DroporaWhite
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
+    onGoToSignIn: () -> Unit,
     onBack: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
@@ -229,6 +230,13 @@ fun LoginScreen(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
+                }
+
+                TextButton(
+                    onClick = onGoToSignIn,
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                ) {
+                    Text("Don't have an account? Sign In", color = DroporaBlue)
                 }
 
                 TextButton(

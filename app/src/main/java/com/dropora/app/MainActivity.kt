@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.LoginScreen
+import com.dropora.app.ui.SignInScreen
 import com.dropora.app.ui.SplashScreen
 import com.dropora.app.ui.WelcomeScreen
 import com.dropora.app.ui.theme.DroporaTheme
@@ -20,6 +21,7 @@ private enum class AppScreen {
     SPLASH,
     WELCOME,
     LOGIN,
+    SIGN_IN,
     HOME
 }
 
@@ -45,7 +47,12 @@ class MainActivity : ComponentActivity() {
                         )
                         AppScreen.LOGIN -> LoginScreen(
                             onLoginSuccess = { currentScreen = AppScreen.HOME },
+                            onGoToSignIn = { currentScreen = AppScreen.SIGN_IN },
                             onBack = { currentScreen = AppScreen.WELCOME }
+                        )
+                        AppScreen.SIGN_IN -> SignInScreen(
+                            onSignInSuccess = { currentScreen = AppScreen.HOME },
+                            onGoToLogin = { currentScreen = AppScreen.LOGIN }
                         )
                         AppScreen.HOME -> DroporaApp()
                     }
