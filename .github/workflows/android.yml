@@ -1,13 +1,14 @@
-name: Android CI
+name: Build Dropora APK
 
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,5 +21,25 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Verify Gradle project structure
-        run: ls -la && ls -la app/src/main/java/com/dropora/app
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Skip google-services plugin if google-services.json is missing
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            sed -i '/com.google.gms.google-services/d' app/build.gradle.kts
+          fi
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload Dropora APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dropora-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
