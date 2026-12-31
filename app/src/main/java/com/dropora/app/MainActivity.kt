@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.dropora.app.model.UserRole
 import com.dropora.app.ui.AdminDashboardScreen
+import com.dropora.app.ui.DeliveryHistoryScreen
 import com.dropora.app.ui.DeliveryRouteSheetScreen
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.LiveTrackingScreen
@@ -49,6 +50,7 @@ private enum class AppScreen {
     ROUTE_SHEET,
     LIVE_TRACKING,
     SAFETY_GUIDES,
+    DELIVERY_HISTORY,
     HOME,
     PROFILE
 }
@@ -109,7 +111,11 @@ class MainActivity : ComponentActivity() {
                             onOpenRouteSheet = { currentScreen = AppScreen.ROUTE_SHEET },
                             onOpenLiveTracking = { currentScreen = AppScreen.LIVE_TRACKING },
                             onOpenSafetyGuides = { currentScreen = AppScreen.SAFETY_GUIDES },
+                            onOpenDeliveryHistory = { currentScreen = AppScreen.DELIVERY_HISTORY },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.DELIVERY_HISTORY -> DeliveryHistoryScreen(
+                            onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
                         )
                         AppScreen.SAFETY_GUIDES -> SafetyGuidesScreen(
                             onBack = {

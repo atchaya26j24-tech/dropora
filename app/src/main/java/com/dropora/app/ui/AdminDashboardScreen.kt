@@ -65,6 +65,7 @@ fun AdminDashboardScreen(
     onOpenRouteSheet: () -> Unit = {},
     onOpenLiveTracking: () -> Unit = {},
     onOpenSafetyGuides: () -> Unit = {},
+    onOpenDeliveryHistory: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -338,6 +339,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Safety Guides & Emergency",
                     color = DroporaOrangeDark,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenDeliveryHistory,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Delivery History & Reports",
+                    color = DroporaBlueDark,
                     fontWeight = FontWeight.SemiBold
                 )
             }
