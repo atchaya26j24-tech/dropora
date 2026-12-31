@@ -12,7 +12,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.SplashScreen
+import com.dropora.app.ui.WelcomeScreen
 import com.dropora.app.ui.theme.DroporaTheme
+
+private enum class AppScreen {
+    SPLASH,
+    WELCOME,
+    HOME
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,17 +27,21 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             DroporaTheme {
-                var showSplash by remember { mutableStateOf(true) }
+                var currentScreen by remember { mutableStateOf(AppScreen.SPLASH) }
 
                 Crossfade(
-                    targetState = showSplash,
+                    targetState = currentScreen,
                     animationSpec = tween(durationMillis = 450),
-                    label = "splashToHome"
-                ) { isSplashVisible ->
-                    if (isSplashVisible) {
-                        SplashScreen(onFinished = { showSplash = false })
-                    } else {
-                        DroporaApp()
+                    label = "screenTransition"
+                ) { screen ->
+                    when (screen) {
+                        AppScreen.SPLASH -> SplashScreen(
+                            onFinished = { currentScreen = AppScreen.WELCOME }
+                        )
+                        AppScreen.WELCOME -> WelcomeScreen(
+                            onGetStarted = { currentScreen = AppScreen.HOME }
+                        )
+                        AppScreen.HOME -> DroporaApp()
                     }
                 }
             }
