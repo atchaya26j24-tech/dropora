@@ -14,6 +14,7 @@ import com.dropora.app.model.UserRole
 import com.dropora.app.ui.AdminDashboardScreen
 import com.dropora.app.ui.DeliveryRouteSheetScreen
 import com.dropora.app.ui.DroporaApp
+import com.dropora.app.ui.LiveTrackingScreen
 import com.dropora.app.ui.LoginScreen
 import com.dropora.app.ui.MapLocationScreen
 import com.dropora.app.ui.MaterialAllocationScreen
@@ -45,6 +46,7 @@ private enum class AppScreen {
     MAP_LOCATION,
     ROUTE_PLANNER,
     ROUTE_SHEET,
+    LIVE_TRACKING,
     HOME,
     PROFILE
 }
@@ -103,7 +105,11 @@ class MainActivity : ComponentActivity() {
                             onOpenMaps = { currentScreen = AppScreen.MAP_LOCATION },
                             onOpenRoutePlanner = { currentScreen = AppScreen.ROUTE_PLANNER },
                             onOpenRouteSheet = { currentScreen = AppScreen.ROUTE_SHEET },
+                            onOpenLiveTracking = { currentScreen = AppScreen.LIVE_TRACKING },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.LIVE_TRACKING -> LiveTrackingScreen(
+                            onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
                         )
                         AppScreen.ROUTE_SHEET -> DeliveryRouteSheetScreen(
                             onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }

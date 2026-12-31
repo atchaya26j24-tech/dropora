@@ -63,6 +63,7 @@ fun AdminDashboardScreen(
     onOpenMaps: () -> Unit = {},
     onOpenRoutePlanner: () -> Unit = {},
     onOpenRouteSheet: () -> Unit = {},
+    onOpenLiveTracking: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -308,6 +309,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Smart Delivery Route Sheet",
                     color = DroporaOrangeDark,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenLiveTracking,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Live Delivery Tracking",
+                    color = DroporaBlue,
                     fontWeight = FontWeight.SemiBold
                 )
             }
