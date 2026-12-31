@@ -62,6 +62,7 @@ fun AdminDashboardScreen(
     onOpenMaterialAllocation: () -> Unit = {},
     onOpenMaps: () -> Unit = {},
     onOpenRoutePlanner: () -> Unit = {},
+    onOpenRouteSheet: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -293,6 +294,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Multi-Stop Route Planner",
                     color = DroporaBlueDark,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenRouteSheet,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Smart Delivery Route Sheet",
+                    color = DroporaOrangeDark,
                     fontWeight = FontWeight.SemiBold
                 )
             }

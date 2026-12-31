@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.dropora.app.model.UserRole
 import com.dropora.app.ui.AdminDashboardScreen
+import com.dropora.app.ui.DeliveryRouteSheetScreen
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.LoginScreen
 import com.dropora.app.ui.MapLocationScreen
@@ -43,6 +44,7 @@ private enum class AppScreen {
     MATERIAL_ALLOCATION,
     MAP_LOCATION,
     ROUTE_PLANNER,
+    ROUTE_SHEET,
     HOME,
     PROFILE
 }
@@ -100,7 +102,11 @@ class MainActivity : ComponentActivity() {
                             onOpenMaterialAllocation = { currentScreen = AppScreen.MATERIAL_ALLOCATION },
                             onOpenMaps = { currentScreen = AppScreen.MAP_LOCATION },
                             onOpenRoutePlanner = { currentScreen = AppScreen.ROUTE_PLANNER },
+                            onOpenRouteSheet = { currentScreen = AppScreen.ROUTE_SHEET },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.ROUTE_SHEET -> DeliveryRouteSheetScreen(
+                            onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
                         )
                         AppScreen.ROUTE_PLANNER -> RoutePlannerScreen(
                             onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
