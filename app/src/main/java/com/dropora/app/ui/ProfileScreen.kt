@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dropora.app.model.UserRole
 import com.dropora.app.ui.theme.DroporaBackground
 import com.dropora.app.ui.theme.DroporaBlue
 import com.dropora.app.ui.theme.DroporaBlueDark
@@ -64,7 +65,8 @@ data class UserProfile(
     val name: String = "Dropora User",
     val email: String = "user@dropora.app",
     val phone: String = "+91 98765 43210",
-    val bio: String = "Organizing notes, links, and files with Dropora."
+    val bio: String = "Organizing notes, links, and files with Dropora.",
+    val role: UserRole = UserRole.VOLUNTEER
 )
 
 @Composable
@@ -165,6 +167,19 @@ fun ProfileScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = DroporaBlueLight
                 )
+                Spacer(modifier = Modifier.height(10.dp))
+                Surface(
+                    color = if (profile.role == UserRole.ADMIN) DroporaOrange else DroporaWhite.copy(alpha = 0.2f),
+                    shape = RoundedCornerShape(50)
+                ) {
+                    Text(
+                        text = profile.role.label,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = DroporaWhite,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp)
+                    )
+                }
                 Spacer(modifier = Modifier.height(8.dp))
             }
         }
