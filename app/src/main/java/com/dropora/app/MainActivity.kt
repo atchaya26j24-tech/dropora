@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.dropora.app.ui.DroporaApp
+import com.dropora.app.ui.LoginScreen
 import com.dropora.app.ui.SplashScreen
 import com.dropora.app.ui.WelcomeScreen
 import com.dropora.app.ui.theme.DroporaTheme
@@ -18,6 +19,7 @@ import com.dropora.app.ui.theme.DroporaTheme
 private enum class AppScreen {
     SPLASH,
     WELCOME,
+    LOGIN,
     HOME
 }
 
@@ -39,7 +41,11 @@ class MainActivity : ComponentActivity() {
                             onFinished = { currentScreen = AppScreen.WELCOME }
                         )
                         AppScreen.WELCOME -> WelcomeScreen(
-                            onGetStarted = { currentScreen = AppScreen.HOME }
+                            onGetStarted = { currentScreen = AppScreen.LOGIN }
+                        )
+                        AppScreen.LOGIN -> LoginScreen(
+                            onLoginSuccess = { currentScreen = AppScreen.HOME },
+                            onBack = { currentScreen = AppScreen.WELCOME }
                         )
                         AppScreen.HOME -> DroporaApp()
                     }
