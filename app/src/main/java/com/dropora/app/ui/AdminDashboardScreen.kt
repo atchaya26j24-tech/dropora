@@ -57,6 +57,7 @@ fun AdminDashboardScreen(
     onOpenDrops: () -> Unit,
     onOpenReliefRequest: () -> Unit = {},
     onOpenReliefManagement: () -> Unit = {},
+    onOpenResourceManagement: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -218,6 +219,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Manage Relief Requests",
                     color = DroporaBlueDark,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenResourceManagement,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Manage Relief Resources",
+                    color = DroporaBlue,
                     fontWeight = FontWeight.SemiBold
                 )
             }

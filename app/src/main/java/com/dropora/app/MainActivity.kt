@@ -17,6 +17,7 @@ import com.dropora.app.ui.LoginScreen
 import com.dropora.app.ui.ProfileScreen
 import com.dropora.app.ui.ReliefManagementScreen
 import com.dropora.app.ui.ReliefRequestScreen
+import com.dropora.app.ui.ResourceManagementScreen
 import com.dropora.app.ui.SignInScreen
 import com.dropora.app.ui.SplashScreen
 import com.dropora.app.ui.UserProfile
@@ -33,6 +34,7 @@ private enum class AppScreen {
     VOLUNTEER_DASHBOARD,
     RELIEF_REQUEST,
     RELIEF_MANAGEMENT,
+    RESOURCE_MANAGEMENT,
     HOME,
     PROFILE
 }
@@ -85,7 +87,11 @@ class MainActivity : ComponentActivity() {
                             onOpenDrops = { currentScreen = AppScreen.HOME },
                             onOpenReliefRequest = { currentScreen = AppScreen.RELIEF_REQUEST },
                             onOpenReliefManagement = { currentScreen = AppScreen.RELIEF_MANAGEMENT },
+                            onOpenResourceManagement = { currentScreen = AppScreen.RESOURCE_MANAGEMENT },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.RESOURCE_MANAGEMENT -> ResourceManagementScreen(
+                            onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
                         )
                         AppScreen.RELIEF_MANAGEMENT -> ReliefManagementScreen(
                             onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
