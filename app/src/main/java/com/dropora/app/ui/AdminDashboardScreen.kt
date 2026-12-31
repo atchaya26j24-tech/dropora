@@ -59,6 +59,7 @@ fun AdminDashboardScreen(
     onOpenReliefManagement: () -> Unit = {},
     onOpenResourceManagement: () -> Unit = {},
     onOpenVolunteerManagement: () -> Unit = {},
+    onOpenMaterialAllocation: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -248,6 +249,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Manage Volunteers",
                     color = DroporaBlueDark,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenMaterialAllocation,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Allocate Relief Materials",
+                    color = DroporaOrangeDark,
                     fontWeight = FontWeight.SemiBold
                 )
             }
