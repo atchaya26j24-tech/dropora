@@ -61,6 +61,7 @@ private data class VolunteerTask(
 fun VolunteerDashboardScreen(
     onOpenDrops: () -> Unit,
     onOpenReliefRequest: () -> Unit = {},
+    onOpenSafetyGuides: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     val tasks = remember {
@@ -238,6 +239,20 @@ fun VolunteerDashboardScreen(
                 Text(
                     text = "Submit Relief Request",
                     color = DroporaBlue,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenSafetyGuides,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Safety Guides & Emergency",
+                    color = DroporaOrange,
                     fontWeight = FontWeight.SemiBold
                 )
             }

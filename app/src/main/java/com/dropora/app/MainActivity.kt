@@ -23,6 +23,7 @@ import com.dropora.app.ui.ReliefManagementScreen
 import com.dropora.app.ui.ReliefRequestScreen
 import com.dropora.app.ui.ResourceManagementScreen
 import com.dropora.app.ui.RoutePlannerScreen
+import com.dropora.app.ui.SafetyGuidesScreen
 import com.dropora.app.ui.SignInScreen
 import com.dropora.app.ui.SplashScreen
 import com.dropora.app.ui.UserProfile
@@ -47,6 +48,7 @@ private enum class AppScreen {
     ROUTE_PLANNER,
     ROUTE_SHEET,
     LIVE_TRACKING,
+    SAFETY_GUIDES,
     HOME,
     PROFILE
 }
@@ -106,7 +108,17 @@ class MainActivity : ComponentActivity() {
                             onOpenRoutePlanner = { currentScreen = AppScreen.ROUTE_PLANNER },
                             onOpenRouteSheet = { currentScreen = AppScreen.ROUTE_SHEET },
                             onOpenLiveTracking = { currentScreen = AppScreen.LIVE_TRACKING },
+                            onOpenSafetyGuides = { currentScreen = AppScreen.SAFETY_GUIDES },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.SAFETY_GUIDES -> SafetyGuidesScreen(
+                            onBack = {
+                                currentScreen = if (userProfile.role == UserRole.ADMIN) {
+                                    AppScreen.ADMIN_DASHBOARD
+                                } else {
+                                    AppScreen.VOLUNTEER_DASHBOARD
+                                }
+                            }
                         )
                         AppScreen.LIVE_TRACKING -> LiveTrackingScreen(
                             onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
@@ -135,6 +147,7 @@ class MainActivity : ComponentActivity() {
                         AppScreen.VOLUNTEER_DASHBOARD -> VolunteerDashboardScreen(
                             onOpenDrops = { currentScreen = AppScreen.HOME },
                             onOpenReliefRequest = { currentScreen = AppScreen.RELIEF_REQUEST },
+                            onOpenSafetyGuides = { currentScreen = AppScreen.SAFETY_GUIDES },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
                         )
                         AppScreen.RELIEF_REQUEST -> ReliefRequestScreen(
