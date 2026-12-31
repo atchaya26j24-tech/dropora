@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Note
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -71,7 +72,7 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun DroporaApp() {
+fun DroporaApp(onOpenProfile: () -> Unit = {}) {
     var nextId by remember { mutableLongStateOf(4L) }
     val drops = remember {
         mutableStateListOf(
@@ -130,7 +131,8 @@ fun DroporaApp() {
                 totalDrops = drops.size,
                 noteCount = drops.count { it.type == DropType.NOTE },
                 linkCount = drops.count { it.type == DropType.LINK },
-                fileCount = drops.count { it.type == DropType.FILE }
+                fileCount = drops.count { it.type == DropType.FILE },
+                onOpenProfile = onOpenProfile
             )
 
             LazyRow(
@@ -232,7 +234,8 @@ private fun DroporaHeader(
     totalDrops: Int,
     noteCount: Int,
     linkCount: Int,
-    fileCount: Int
+    fileCount: Int,
+    onOpenProfile: () -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -265,17 +268,38 @@ private fun DroporaHeader(
                         color = DroporaBlueLight
                     )
                 }
-                Surface(
-                    color = DroporaOrange,
-                    shape = RoundedCornerShape(50)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = "$totalDrops drops",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = DroporaWhite,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-                    )
+                    Surface(
+                        color = DroporaOrange,
+                        shape = RoundedCornerShape(50)
+                    ) {
+                        Text(
+                            text = "$totalDrops drops",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = DroporaWhite,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                        )
+                    }
+                    Surface(
+                        color = DroporaWhite.copy(alpha = 0.2f),
+                        shape = CircleShape
+                    ) {
+                        IconButton(
+                            onClick = onOpenProfile,
+                            modifier = Modifier.size(38.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = "Open profile",
+                                tint = DroporaWhite,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
                 }
             }
 

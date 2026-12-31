@@ -12,8 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.LoginScreen
+import com.dropora.app.ui.ProfileScreen
 import com.dropora.app.ui.SignInScreen
 import com.dropora.app.ui.SplashScreen
+import com.dropora.app.ui.UserProfile
 import com.dropora.app.ui.WelcomeScreen
 import com.dropora.app.ui.theme.DroporaTheme
 
@@ -22,7 +24,8 @@ private enum class AppScreen {
     WELCOME,
     LOGIN,
     SIGN_IN,
-    HOME
+    HOME,
+    PROFILE
 }
 
 class MainActivity : ComponentActivity() {
@@ -32,6 +35,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             DroporaTheme {
                 var currentScreen by remember { mutableStateOf(AppScreen.SPLASH) }
+                var userProfile by remember { mutableStateOf(UserProfile()) }
 
                 Crossfade(
                     targetState = currentScreen,
@@ -54,7 +58,15 @@ class MainActivity : ComponentActivity() {
                             onSignInSuccess = { currentScreen = AppScreen.HOME },
                             onGoToLogin = { currentScreen = AppScreen.LOGIN }
                         )
-                        AppScreen.HOME -> DroporaApp()
+                        AppScreen.HOME -> DroporaApp(
+                            onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.PROFILE -> ProfileScreen(
+                            profile = userProfile,
+                            onUpdateProfile = { userProfile = it },
+                            onBack = { currentScreen = AppScreen.HOME },
+                            onLogout = { currentScreen = AppScreen.LOGIN }
+                        )
                     }
                 }
             }
