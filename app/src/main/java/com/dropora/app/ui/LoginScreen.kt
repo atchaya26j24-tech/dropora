@@ -21,7 +21,9 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -64,6 +66,7 @@ fun LoginScreen(
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var showForgotPasswordDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -198,6 +201,17 @@ fun LoginScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
+                TextButton(
+                    onClick = { showForgotPasswordDialog = true },
+                    modifier = Modifier.align(Alignment.End)
+                ) {
+                    Text(
+                        text = "Forgot Password?",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DroporaBlue
+                    )
+                }
+
                 if (errorMessage != null) {
                     Text(
                         text = errorMessage!!,
@@ -248,4 +262,94 @@ fun LoginScreen(
             }
         }
     }
+
+    if (showForgotPasswordDialog) {
+        ForgotPasswordDialog(
+            initialEmail = email,
+            onDismiss = { showForgotPasswordDialog = false }
+        )
+    }
+}
+
+@Composable
+private fun ForgotPasswordDialog(
+    initialEmail: String,
+    onDismiss: () -> Unit
+) {
+    var resetEmail by remember { mutableStateOf(initialEmail) }
+    var resetError by remember { mutableStateOf<String?>(null) }
+    var linkSent by remember { mutableStateOf(false) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = DroporaWhite,
+        title = {
+            Text(
+                text = if (linkSent) "Check Your Email" else "Reset Password",
+                fontWeight = FontWeight.Bold,
+                color = DroporaBlueDark
+            )
+        },
+        text = {
+            if (linkSent) {
+                Text(
+                    text = "A password reset link has been sent to $resetEmail.",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Enter your email address and we'll send you a reset link.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    OutlinedTextField(
+                        value = resetEmail,
+                        onValueChange = {
+                            resetEmail = it
+                            resetError = null
+                        },
+                        label = { Text("Email Address") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    if (resetError != null) {
+                        Text(
+                            text = resetError!!,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    if (linkSent) {
+                        onDismiss()
+                    } else if (resetEmail.isBlank()) {
+                        resetError = "Please enter your email address."
+                    } else {
+                        linkSent = true
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = DroporaOrange,
+                    contentColor = DroporaWhite
+                ),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Text(if (linkSent) "Done" else "Send Reset Link")
+            }
+        },
+        dismissButton = {
+            if (!linkSent) {
+                TextButton(onClick = onDismiss) {
+                    Text("Cancel", color = DroporaBlue)
+                }
+            }
+        }
+    )
 }
