@@ -20,6 +20,7 @@ import com.dropora.app.ui.ProfileScreen
 import com.dropora.app.ui.ReliefManagementScreen
 import com.dropora.app.ui.ReliefRequestScreen
 import com.dropora.app.ui.ResourceManagementScreen
+import com.dropora.app.ui.RoutePlannerScreen
 import com.dropora.app.ui.SignInScreen
 import com.dropora.app.ui.SplashScreen
 import com.dropora.app.ui.UserProfile
@@ -41,6 +42,7 @@ private enum class AppScreen {
     VOLUNTEER_MANAGEMENT,
     MATERIAL_ALLOCATION,
     MAP_LOCATION,
+    ROUTE_PLANNER,
     HOME,
     PROFILE
 }
@@ -97,7 +99,11 @@ class MainActivity : ComponentActivity() {
                             onOpenVolunteerManagement = { currentScreen = AppScreen.VOLUNTEER_MANAGEMENT },
                             onOpenMaterialAllocation = { currentScreen = AppScreen.MATERIAL_ALLOCATION },
                             onOpenMaps = { currentScreen = AppScreen.MAP_LOCATION },
+                            onOpenRoutePlanner = { currentScreen = AppScreen.ROUTE_PLANNER },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.ROUTE_PLANNER -> RoutePlannerScreen(
+                            onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
                         )
                         AppScreen.MAP_LOCATION -> MapLocationScreen(
                             onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }

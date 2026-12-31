@@ -61,6 +61,7 @@ fun AdminDashboardScreen(
     onOpenVolunteerManagement: () -> Unit = {},
     onOpenMaterialAllocation: () -> Unit = {},
     onOpenMaps: () -> Unit = {},
+    onOpenRoutePlanner: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -278,6 +279,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Google Maps & GPS Tracker",
                     color = DroporaBlue,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenRoutePlanner,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Multi-Stop Route Planner",
+                    color = DroporaBlueDark,
                     fontWeight = FontWeight.SemiBold
                 )
             }
