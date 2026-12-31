@@ -10,12 +10,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.dropora.app.model.UserRole
+import com.dropora.app.ui.AdminDashboardScreen
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.LoginScreen
 import com.dropora.app.ui.ProfileScreen
 import com.dropora.app.ui.SignInScreen
 import com.dropora.app.ui.SplashScreen
 import com.dropora.app.ui.UserProfile
+import com.dropora.app.ui.VolunteerDashboardScreen
 import com.dropora.app.ui.WelcomeScreen
 import com.dropora.app.ui.theme.DroporaTheme
 
@@ -24,6 +27,8 @@ private enum class AppScreen {
     WELCOME,
     LOGIN,
     SIGN_IN,
+    ADMIN_DASHBOARD,
+    VOLUNTEER_DASHBOARD,
     HOME,
     PROFILE
 }
@@ -52,7 +57,11 @@ class MainActivity : ComponentActivity() {
                         AppScreen.LOGIN -> LoginScreen(
                             onLoginSuccess = { role ->
                                 userProfile = userProfile.copy(role = role)
-                                currentScreen = AppScreen.HOME
+                                currentScreen = if (role == UserRole.ADMIN) {
+                                    AppScreen.ADMIN_DASHBOARD
+                                } else {
+                                    AppScreen.VOLUNTEER_DASHBOARD
+                                }
                             },
                             onGoToSignIn = { currentScreen = AppScreen.SIGN_IN },
                             onBack = { currentScreen = AppScreen.WELCOME }
@@ -60,9 +69,21 @@ class MainActivity : ComponentActivity() {
                         AppScreen.SIGN_IN -> SignInScreen(
                             onSignInSuccess = { role ->
                                 userProfile = userProfile.copy(role = role)
-                                currentScreen = AppScreen.HOME
+                                currentScreen = if (role == UserRole.ADMIN) {
+                                    AppScreen.ADMIN_DASHBOARD
+                                } else {
+                                    AppScreen.VOLUNTEER_DASHBOARD
+                                }
                             },
                             onGoToLogin = { currentScreen = AppScreen.LOGIN }
+                        )
+                        AppScreen.ADMIN_DASHBOARD -> AdminDashboardScreen(
+                            onOpenDrops = { currentScreen = AppScreen.HOME },
+                            onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.VOLUNTEER_DASHBOARD -> VolunteerDashboardScreen(
+                            onOpenDrops = { currentScreen = AppScreen.HOME },
+                            onOpenProfile = { currentScreen = AppScreen.PROFILE }
                         )
                         AppScreen.HOME -> DroporaApp(
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
@@ -70,7 +91,13 @@ class MainActivity : ComponentActivity() {
                         AppScreen.PROFILE -> ProfileScreen(
                             profile = userProfile,
                             onUpdateProfile = { userProfile = it },
-                            onBack = { currentScreen = AppScreen.HOME },
+                            onBack = {
+                                currentScreen = if (userProfile.role == UserRole.ADMIN) {
+                                    AppScreen.ADMIN_DASHBOARD
+                                } else {
+                                    AppScreen.VOLUNTEER_DASHBOARD
+                                }
+                            },
                             onLogout = { currentScreen = AppScreen.LOGIN }
                         )
                     }
