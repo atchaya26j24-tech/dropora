@@ -1,0 +1,21 @@
+# Dropora Screens
+
+- `SplashScreen.kt` — Animated launch screen with custom vector logo
+- `WelcomeScreen.kt` — Onboarding welcome page with Get Started button
+- `LoginScreen.kt` — Login with role selector and Forgot Password dialog
+- `SignInScreen.kt` — Account creation with role selector
+- `ProfileScreen.kt` — User profile and Edit Profile dialog
+- `AdminDashboardScreen.kt` — Admin overview and navigation hub
+- `VolunteerDashboardScreen.kt` — Volunteer overview and daily tasks
+- `DroporaApp.kt` — Drops feed (Notes, Links, Files)
+- `ReliefRequestScreen.kt` — Submit new relief request
+- `ReliefManagementScreen.kt` — Filter and update relief requests
+- `ResourceManagementScreen.kt` — Track and update relief supply stock
+- `VolunteerManagementScreen.kt` — Add volunteers and toggle availability
+- `MaterialAllocationScreen.kt` — Dispatch and track relief allocations
+- `MapLocationScreen.kt` — GPS coordinates and Google Maps launcher
+- `RoutePlannerScreen.kt` — Multi-stop route ordering and Maps navigation
+- `DeliveryRouteSheetScreen.kt` — Progress sheet with PDF download & share
+- `LiveTrackingScreen.kt` — Animated 4-step live delivery timeline
+- `SafetyGuidesScreen.kt` — Disaster safety guides & emergency contacts
+- `DeliveryHistoryScreen.kt` — Past delivery records & success report stats
