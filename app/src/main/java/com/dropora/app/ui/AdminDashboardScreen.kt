@@ -60,6 +60,7 @@ fun AdminDashboardScreen(
     onOpenResourceManagement: () -> Unit = {},
     onOpenVolunteerManagement: () -> Unit = {},
     onOpenMaterialAllocation: () -> Unit = {},
+    onOpenMaps: () -> Unit = {},
     onOpenProfile: () -> Unit
 ) {
     Column(
@@ -263,6 +264,20 @@ fun AdminDashboardScreen(
                 Text(
                     text = "Allocate Relief Materials",
                     color = DroporaOrangeDark,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            OutlinedButton(
+                onClick = onOpenMaps,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(
+                    text = "Google Maps & GPS Tracker",
+                    color = DroporaBlue,
                     fontWeight = FontWeight.SemiBold
                 )
             }

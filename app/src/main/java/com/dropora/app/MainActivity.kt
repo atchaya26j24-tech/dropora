@@ -14,6 +14,7 @@ import com.dropora.app.model.UserRole
 import com.dropora.app.ui.AdminDashboardScreen
 import com.dropora.app.ui.DroporaApp
 import com.dropora.app.ui.LoginScreen
+import com.dropora.app.ui.MapLocationScreen
 import com.dropora.app.ui.MaterialAllocationScreen
 import com.dropora.app.ui.ProfileScreen
 import com.dropora.app.ui.ReliefManagementScreen
@@ -39,6 +40,7 @@ private enum class AppScreen {
     RESOURCE_MANAGEMENT,
     VOLUNTEER_MANAGEMENT,
     MATERIAL_ALLOCATION,
+    MAP_LOCATION,
     HOME,
     PROFILE
 }
@@ -94,7 +96,11 @@ class MainActivity : ComponentActivity() {
                             onOpenResourceManagement = { currentScreen = AppScreen.RESOURCE_MANAGEMENT },
                             onOpenVolunteerManagement = { currentScreen = AppScreen.VOLUNTEER_MANAGEMENT },
                             onOpenMaterialAllocation = { currentScreen = AppScreen.MATERIAL_ALLOCATION },
+                            onOpenMaps = { currentScreen = AppScreen.MAP_LOCATION },
                             onOpenProfile = { currentScreen = AppScreen.PROFILE }
+                        )
+                        AppScreen.MAP_LOCATION -> MapLocationScreen(
+                            onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
                         )
                         AppScreen.MATERIAL_ALLOCATION -> MaterialAllocationScreen(
                             onBack = { currentScreen = AppScreen.ADMIN_DASHBOARD }
