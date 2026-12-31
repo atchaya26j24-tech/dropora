@@ -1,7 +1,16 @@
 package com.dropora.app.ui
 
+import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.pdf.PdfDocument
 import android.net.Uri
+import android.os.Environment
+import android.widget.Toast
+import androidx.core.content.FileProvider
+import java.io.File
+import java.io.FileOutputStream
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,9 +34,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Directions
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -36,6 +47,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -288,6 +300,72 @@ fun DeliveryRouteSheetScreen(
 
             item {
                 Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            val file = generateRouteSheetPdf(context, stops)
+                            if (file != null) {
+                                Toast.makeText(
+                                    context,
+                                    "PDF saved: ${file.name}",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    "Failed to create PDF",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Download,
+                            contentDescription = null,
+                            tint = DroporaBlue,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Download PDF", color = DroporaBlue, fontWeight = FontWeight.SemiBold)
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            val file = generateRouteSheetPdf(context, stops)
+                            if (file != null) {
+                                shareRouteSheetPdf(context, file)
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    "Failed to share PDF",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = null,
+                            tint = DroporaOrangeDark,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Share PDF", color = DroporaOrangeDark, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
                 Button(
                     onClick = { openRouteInMaps() },
                     modifier = Modifier
@@ -314,4 +392,94 @@ fun DeliveryRouteSheetScreen(
             }
         }
     }
+}
+
+private fun generateRouteSheetPdf(
+    context: Context,
+    stops: List<DeliverySheetStop>
+): File? {
+    return try {
+        val pdfDocument = PdfDocument()
+        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+        val page = pdfDocument.startPage(pageInfo)
+        val canvas = page.canvas
+
+        val headerPaint = Paint().apply {
+            color = Color.parseColor("#1565C0")
+        }
+        val titlePaint = Paint().apply {
+            color = Color.WHITE
+            textSize = 22f
+            isFakeBoldText = true
+        }
+        val subtitlePaint = Paint().apply {
+            color = Color.parseColor("#E3F2FD")
+            textSize = 12f
+        }
+        val headingPaint = Paint().apply {
+            color = Color.parseColor("#0D47A1")
+            textSize = 14f
+            isFakeBoldText = true
+        }
+        val bodyPaint = Paint().apply {
+            color = Color.parseColor("#0F172A")
+            textSize = 12f
+        }
+        val accentPaint = Paint().apply {
+            color = Color.parseColor("#F97316")
+            textSize = 11f
+            isFakeBoldText = true
+        }
+
+        // Header banner
+        canvas.drawRect(0f, 0f, 595f, 96f, headerPaint)
+        canvas.drawText("Dropora — Relief Delivery Route Sheet", 32f, 48f, titlePaint)
+        val completed = stops.count { it.delivered }
+        canvas.drawText(
+            "Total Stops: ${stops.size}  |  Completed: $completed",
+            32f,
+            74f,
+            subtitlePaint
+        )
+
+        var y = 136f
+        stops.forEachIndexed { index, stop ->
+            val statusText = if (stop.delivered) "DELIVERED" else "PENDING"
+            canvas.drawText("${index + 1}. ${stop.recipient}", 32f, y, headingPaint)
+            canvas.drawText(statusText, 480f, y, accentPaint)
+            y += 18f
+            canvas.drawText("Address: ${stop.address}", 48f, y, bodyPaint)
+            y += 16f
+            canvas.drawText("Items: ${stop.items}  |  ETA: ${stop.eta}", 48f, y, bodyPaint)
+            y += 28f
+        }
+
+        pdfDocument.finishPage(page)
+
+        val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: context.cacheDir
+        if (!dir.exists()) dir.mkdirs()
+        val file = File(dir, "dropora_route_sheet.pdf")
+        FileOutputStream(file).use { out ->
+            pdfDocument.writeTo(out)
+        }
+        pdfDocument.close()
+        file
+    } catch (_: Exception) {
+        null
+    }
+}
+
+private fun shareRouteSheetPdf(context: Context, file: File) {
+    val uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        file
+    )
+    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        putExtra(Intent.EXTRA_SUBJECT, "Dropora Delivery Route Sheet")
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(shareIntent, "Share Route Sheet PDF"))
 }
